@@ -2,16 +2,149 @@
 
 Author: Raymond
 
-This project implements a **credit scoring model** that predicts the probability that a client will default on a loan.
+## Project Overview
 
-The project includes:
+The goal of this project is to build a credit scoring model that predicts
+the probability that a bank client will default on a loan.
 
-- Exploratory Data Analysis
-- Feature Engineering
-- Machine Learning Model
-- Model Interpretability (Feature Importance + SHAP)
-- Client-Level explanations
-- Optional Dashboard
+The model must satisfy two requirements:
 
-Minimum requirement:
-AUC ≥ 0.55
+1. Achieve a ROC-AUC score of at least 0.55
+2. Provide interpretable explanations for its predictions
+
+## Dataset
+
+The dataset used in this project is the Home Credit Default Risk dataset.
+
+It contains several relational tables describing:
+
+- client demographic information
+- previous loan applications
+- credit bureau history
+- installment payments
+- credit card balances
+
+Main dataset:
+
+application_train.csv
+
+## Project Structure
+
+project
+│
+│ README.md
+│ username.txt
+│ requirements.txt
+│
+├── data
+│
+├── results
+│ ├── model
+│ │ my_own_model.pkl
+│ │ model_report.txt
+│
+│ ├── feature_engineering
+│ │ EDA.ipynb
+│
+│ ├── clients_outputs
+│
+│ └── dashboard
+│
+└── scripts
+preprocess.py
+train.py
+predict.py
+
+## Pipeline
+
+The machine learning pipeline consists of several steps.
+
+### 1. Exploratory Data Analysis
+
+EDA is performed in:
+
+results/feature_engineering/EDA.ipynb
+
+The analysis includes:
+
+- dataset exploration
+- missing value analysis
+- feature distributions
+- correlation analysis
+- exploration of relational tables
+
+### 2. Feature Engineering
+
+Feature engineering includes:
+
+- credit-to-income ratio
+- annuity-to-income ratio
+- employment duration ratio
+
+Missing values are handled using median imputation.
+
+### 3. Data Preprocessing
+
+The preprocessing pipeline includes:
+
+- categorical encoding (one-hot encoding)
+- missing value imputation
+- feature scaling
+
+### 4. Model Training
+
+The model used is:
+
+RandomForestClassifier
+
+Training script:
+
+scripts/train.py
+
+### 5. Prediction
+
+Predictions on the test dataset are generated using:
+
+scripts/predict.py
+
+This script creates the Kaggle submission file:
+
+submission.csv
+
+### 6. Evaluation Metric
+
+The evaluation metric used is ROC-AUC.
+
+Accuracy is not suitable for this dataset because the classes are
+highly imbalanced.
+
+## How to Run
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+Train model:
+
+python scripts/train.py
+
+Generate predictions:
+
+python scripts/predict.py
+
+## Kaggle Submission
+
+The submission file follows the format:
+
+SK_ID_CURR,TARGET
+
+TARGET represents the predicted probability of default.
+
+## Future Improvements
+
+Possible improvements include:
+
+- advanced feature engineering
+- gradient boosting models
+- cross validation
+- deeper integration of relational datasets
