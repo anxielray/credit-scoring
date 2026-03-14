@@ -1,21 +1,76 @@
-Algorithm
-RandomForestClassifier
+Credit Scoring Model Report
+===========================
 
-Why accuracy shouldn't be used
+1. Algorithm
+------------
 
-The dataset is highly imbalanced. Most clients repay their loans,
-therefore accuracy would overestimate the performance of the model.
+The model used for this project is a RandomForestClassifier from the
+Scikit-learn library.
 
-Instead we use ROC AUC which evaluates ranking ability.
+Random Forest is an ensemble learning method that combines multiple
+decision trees to improve predictive performance and reduce overfitting.
 
-Limitations
+Each tree is trained on a random subset of the data and features, and
+the final prediction is obtained by averaging the predictions of all trees.
 
-- Feature engineering can be improved
-- Hyperparameter tuning
-- More external credit data
+This algorithm is particularly suitable for tabular datasets because:
 
-Possible Improvements
+- it handles nonlinear relationships well
+- it is robust to noise
+- it works well with many features
 
-- LightGBM
-- Cross validation
-- Feature selection
+
+2. Why Accuracy Should Not Be Used
+----------------------------------
+
+The credit scoring dataset is highly imbalanced.
+
+Most clients repay their loans, while only a small proportion default.
+
+If accuracy were used as the main evaluation metric, a model that always
+predicts "no default" would achieve high accuracy but would not actually
+identify risky clients.
+
+For this reason, we use ROC-AUC (Receiver Operating Characteristic -
+Area Under Curve).
+
+AUC measures the model's ability to correctly rank risky clients higher
+than safe clients regardless of the classification threshold.
+
+The project requirement specifies that the model must achieve:
+
+AUC ≥ 0.55
+
+
+3. Measures to Prevent Overfitting
+----------------------------------
+
+Several techniques were applied to reduce overfitting:
+
+- Limiting the depth of trees in the Random Forest
+- Using multiple trees (ensemble learning)
+- Splitting the dataset into training and validation sets
+- Standardizing numeric features
+
+
+4. Limitations
+--------------
+
+The current model has several limitations:
+
+- Only basic feature engineering was applied
+- External datasets (bureau, previous loans) were not fully aggregated
+- Hyperparameters were not fully optimized
+
+
+5. Possible Improvements
+------------------------
+
+The model performance could be improved by:
+
+- using gradient boosting algorithms such as LightGBM
+- performing hyperparameter tuning with GridSearch
+- engineering more behavioral features
+- aggregating relational datasets (bureau, installments)
+- performing cross-validation
+- implementing more advanced interpretability techniques
