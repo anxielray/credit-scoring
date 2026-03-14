@@ -1,0 +1,21 @@
+Algorithm
+RandomForestClassifier
+
+Why accuracy shouldn't be used
+
+The dataset is highly imbalanced. Most clients repay their loans,
+therefore accuracy would overestimate the performance of the model.
+
+Instead we use ROC AUC which evaluates ranking ability.
+
+Limitations
+
+- Feature engineering can be improved
+- Hyperparameter tuning
+- More external credit data
+
+Possible Improvements
+
+- LightGBM
+- Cross validation
+- Feature selection
