@@ -59,15 +59,28 @@ plt.barh(features, importance)
 plt.title("Feature Importance")
 plt.show()
 
-# content for interpret.py file
-import shap
-import joblib
-import pandas as pd
+import matplotlib.pyplot as plt
 
-model = joblib.load("results/model/my_own_model.pkl")
+# Feature importance
+importances = model.feature_importances_
+features = X.columns
 
-explainer = shap.TreeExplainer(model)
+importance_df = pd.DataFrame({
+    "feature": features,
+    "importance": importances
+}).sort_values(by="importance", ascending=False)
 
-shap_values = explainer.shap_values(X)
+print(importance_df.head(20))
 
-shap.summary_plot(shap_values, X)
+# Plot
+plt.figure(figsize=(10,6))
+plt.barh(
+    importance_df.head(20)["feature"],
+    importance_df.head(20)["importance"]
+)
+
+plt.title("Top 20 Feature Importances")
+plt.gca().invert_yaxis()
+
+plt.savefig("results/model/feature_importance.png")
+plt.close()
