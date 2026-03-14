@@ -148,3 +148,43 @@ Possible improvements include:
 - gradient boosting models
 - cross validation
 - deeper integration of relational datasets
+
+## Model Interpretability
+
+Two levels of interpretability are implemented:
+
+### Global Interpretability
+
+Feature importance from the trained RandomForest model
+shows which variables influence predictions the most.
+
+### Local Interpretability
+
+SHAP values explain individual predictions.
+
+Client reports are generated in:
+
+results/clients_outputs/
+
+## Client Analysis
+
+Three example clients are analyzed:
+
+- correct prediction from training dataset
+- incorrect prediction from training dataset
+- client from test dataset
+
+Each report includes:
+
+- predicted default probability
+- SHAP explanation
+- client feature visualization
+
+## Dashboard (Optional)
+
+A Dash dashboard is available in:
+
+results/dashboard/dashboard.py
+
+The dashboard allows interactive exploration of predictions
+by entering a client ID.
