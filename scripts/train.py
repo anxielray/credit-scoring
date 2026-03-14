@@ -48,3 +48,26 @@ print("Validation AUC:", auc)
 
 # Save model
 joblib.dump(model, "results/model/my_own_model.pkl")
+
+import matplotlib.pyplot as plt
+
+importance = model.feature_importances_
+
+features = X.columns
+
+plt.barh(features, importance)
+plt.title("Feature Importance")
+plt.show()
+
+# content for interpret.py file
+import shap
+import joblib
+import pandas as pd
+
+model = joblib.load("results/model/my_own_model.pkl")
+
+explainer = shap.TreeExplainer(model)
+
+shap_values = explainer.shap_values(X)
+
+shap.summary_plot(shap_values, X)
