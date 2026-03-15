@@ -30,30 +30,33 @@ application_train.csv
 
 ## Project Structure
 
-project
-│
-│ README.md
-│ username.txt
-│ requirements.txt
+```sh
+credit-scoring
 │
 ├── data
+│     ...
 │
 ├── results
-│ ├── model
-│ │ my_own_model.pkl
-│ │ model_report.txt
-│
-│ ├── feature_engineering
-│ │ EDA.ipynb
-│
-│ ├── clients_outputs
-│
-│ └── dashboard
-│
-└── scripts
-preprocess.py
-train.py
-predict.py
+│    ├── model
+│    │   ├── my_own_model.pkl
+│    │   └── model_report.txt
+│    │
+│    ├── feature_engineering
+│    │    └── EDA.ipynb
+│    │
+│    ├── clients_outputs
+│    │
+│    └── dashboard
+│         └── dashboard.py
+├── scripts
+│    ├──preprocess.py
+│    ├──train.py
+│    └── predict.py
+├── README.md
+├── requirements.txt
+├── submission.csv
+└── username.txt
+```
 
 ## Pipeline
 
