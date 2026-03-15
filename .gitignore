@@ -1,2 +1,7 @@
 ray.*
 *.ray
+.ipynb_checkpoints/
+*.csv
+__pycache__
+*.pyc
+*.pkl

@@ -188,3 +188,18 @@ results/dashboard/dashboard.py
 
 The dashboard allows interactive exploration of predictions
 by entering a client ID.
+
+## Kaggle Submission
+
+Predictions are generated using:
+
+python scripts/predict.py
+
+This produces:
+
+submission.csv
+
+The file can be uploaded to the Kaggle competition
+"Home Credit Default Risk".
+
+Evaluation metric: ROC-AUC
